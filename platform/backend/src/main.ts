@@ -17,8 +17,12 @@ async function bootstrap() {
   app.use(cookieParser());
   app.enableCors({
     origin: [
-      'https://paxorapremiumlab.com',
-      'https://admin.paxorapremiumlab.com',
+      'https://paxoralab.pro',
+      'https://www.paxoralab.pro',
+      'https://paxoralab.io',
+      'https://www.paxoralab.io',
+      'https://admin.paxoralab.pro',
+      'https://admin.paxoralab.io',
       'http://localhost:3000',
       'http://localhost:3001',
       'http://localhost:3002',

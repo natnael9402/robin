@@ -1,4 +1,4 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.paxorapremiumlab.com/api';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.paxoralab.pro/api';
 
 function getAuthHeader(): Record<string, string> {
   if (typeof window !== 'undefined') {

@@ -12,7 +12,7 @@ const SITES = {
         id: "premium",
         name: "Paxora Premium",
         shortName: "PAXORA",
-        url: process.env.EMAIL_PREMIUM_URL || "https://paxorapremiumlab.com",
+        url: process.env.EMAIL_PREMIUM_URL || "https://paxoralab.pro",
         tagline: "Your Smart Trading Companion",
         color: "#D4AF37",
     },
@@ -20,7 +20,7 @@ const SITES = {
         id: "lab",
         name: "Paxora",
         shortName: "PAXORA",
-        url: process.env.EMAIL_LAB_URL || "https://paxoralab.com",
+        url: process.env.EMAIL_LAB_URL || "https://paxoralab.io",
         tagline: "Your Trading Companion",
         color: "#D4AF37",
     },
@@ -35,8 +35,9 @@ function normalizeSiteId(value, fallback) {
     if (value && typeof value === "object" && SITES[value.id]) return value.id;
     const raw = String(value == null ? "" : value).trim().toLowerCase();
     if (SITES[raw]) return raw;
-    if (raw.includes("paxoralab")) return "lab";
-    if (raw.includes("paxorapremiumlab")) return "premium";
+    // New customer domains: paxoralab.io is the standard site, paxoralab.pro is premium.
+    if (raw.includes("paxoralab.io") || raw.includes("paxoralab.com")) return "lab";
+    if (raw.includes("paxoralab.pro") || raw.includes("paxorapremiumlab")) return "premium";
     return fallback || DEFAULT_SITE_ID();
 }
 exports.normalizeSiteId = normalizeSiteId;

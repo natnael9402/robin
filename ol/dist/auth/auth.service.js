@@ -191,7 +191,7 @@ class AuthService {
             });
             const site = (0, sites_1.resolveSite)(user.signup_site);
             const configuredFrontend = String(process.env.FRONT_END_URL || "").replace(/\/$/, "");
-            const frontendBase = configuredFrontend && user.signup_site !== "lab" && !configuredFrontend.includes("paxoralab")
+            const frontendBase = configuredFrontend && user.signup_site !== "lab" && !configuredFrontend.includes("paxoralab.io")
                 ? configuredFrontend
                 : site.url;
             const resetLink = `${frontendBase}/reset-password?token=${token}&email=${encodeURIComponent(email)}`;

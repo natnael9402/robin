@@ -139,7 +139,7 @@ export default function TermsPage() {
                   For questions about these Terms, please contact us:
                 </p>
                 <p className="mt-2 text-foreground">
-                  Email: <span className="text-primary font-bold">Support@paxoralab.com</span><br />
+                  Email: <span className="text-primary font-bold">Support@paxoralab.io</span><br />
                   Address: Paxora Ltd., Gibraltar
                 </p>
               </section>

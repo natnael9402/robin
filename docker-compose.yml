@@ -12,6 +12,8 @@ services:
       - npm-letsencrypt:/etc/letsencrypt
     environment:
       DISABLE_IPV6: "true"
+      INITIAL_ADMIN_EMAIL: admin@paxoralab.pro
+      INITIAL_ADMIN_PASSWORD: ${NPM_ADMIN_PASSWORD:-changeme}
     networks:
       - proxy
     depends_on:
@@ -62,13 +64,15 @@ services:
       context: .
       dockerfile: Dockerfile.frontend
       args:
-        NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+        NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
+        NEXT_PUBLIC_SITE_ID: premium
         NEXT_PUBLIC_HUBSPOT_API_KEY: ${NEXT_PUBLIC_HUBSPOT_API_KEY:-}
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
     container_name: robin-frontend
     restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+      NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
+      NEXT_PUBLIC_SITE_ID: premium
     networks:
       - proxy
     depends_on:
@@ -79,12 +83,12 @@ services:
       context: .
       dockerfile: Dockerfile.admin
       args:
-        NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+        NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
     container_name: robin-admin
     restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+      NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
     networks:
       - proxy
     depends_on:
@@ -95,13 +99,15 @@ services:
       context: .
       dockerfile: Dockerfile.paxora
       args:
-        NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+        NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
+        NEXT_PUBLIC_SITE_ID: lab
         NEXT_PUBLIC_HUBSPOT_API_KEY: ${NEXT_PUBLIC_HUBSPOT_API_KEY:-}
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
     container_name: robin-paxora
     restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: https://api.paxorapremiumlab.com/api
+      NEXT_PUBLIC_API_URL: https://api.paxoralab.pro/api
+      NEXT_PUBLIC_SITE_ID: lab
     networks:
       - proxy
     depends_on:

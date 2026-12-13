@@ -247,20 +247,20 @@ export function AboutUsPage() {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3B82F6]/10 border border-[#3B82F6]/20 mx-auto mb-4">
               <Globe size={24} className="text-[#3B82F6]" />
             </div>
-            <h3 className="text-lg font-black text-foreground mb-2">paxoralab.com</h3>
+            <h3 className="text-lg font-black text-foreground mb-2">paxoralab.io</h3>
             <p className="text-[12px] text-muted-foreground mb-2 max-w-sm mx-auto">
               Have questions? Our support team is available 24/7 to help you 
               with anything you need.
             </p>
             <a
-              href="mailto:Support@paxoralab.com"
+              href="mailto:Support@paxoralab.io"
               className="text-[12px] font-bold text-[#3B82F6] mb-4 inline-block hover:underline"
             >
-              Support@paxoralab.com
+              Support@paxoralab.io
             </a>
             <div>
               <a
-                href="mailto:Support@paxoralab.com"
+                href="mailto:Support@paxoralab.io"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#3B82F6] px-6 py-3 text-sm font-black text-black transition-all hover:bg-[#3B82F6]/90 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
               >
                 Contact Support
